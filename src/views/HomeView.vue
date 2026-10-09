@@ -8,48 +8,47 @@
       <SkeletonPrime height="14rem"></SkeletonPrime>
     </article>
 
-    <article v-show="loadingMotos == false" class="content-card">
-      <CardComponent v-for="moto in motos" :key="moto.id" :imagen="moto.imagen"
-        :nombre="moto.nombre" :parrafo="moto.detalle"></CardComponent>
+    <article v-show="this.loadingMotos == false" class="content-card">
+      <CardComponent
+        v-for="moto in motos"
+        :key="moto.id"
+        :imagen="moto.imagen"
+        :nombre="moto.nombre"
+        :parrafo="moto.detalle"
+      ></CardComponent>
     </article>
-
   </div>
 </template>
 
 <script>
-
 export default {
-  name: 'HomeView',
+  name: "HomeView",
   data() {
     return {
       motos: [],
       loadingMotos: false,
-
-    }
+    };
   },
-  components: {
-
-  },
+  components: {},
   methods: {
-    getAllMotos:  function () {
+    getAllMotos: function () {
       this.loadingMotos = true;
-       this.axios
-        .get('https://solincosta.com/apiv2.php?action=getallmotos')
-        .then(response => {
+      this.axios
+        .get("https://solincosta.com/apiv2.php?action=getallmotos")
+        .then((response) => {
           this.motos = response.data.respuesta;
           console.log(this.motos);
         })
-        .finally(() =>{
+        .finally(() => {
           this.loadingMotos = false;
         });
-      
-    }
+    },
   },
 
-  created(){
+  created() {
     this.getAllMotos();
-  }
-}
+  },
+};
 </script>
 
 <style>
